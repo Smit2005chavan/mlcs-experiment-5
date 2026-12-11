@@ -6,7 +6,7 @@ A comparative machine-learning experiment evaluating one unsupervised clustering
 
 ## Objective
 
-Compare selected machine-learning approaches on a prepared phishing-website dataset and examine their classification performance and visual outputs.
+Compare selected machine-learning approaches on a phishing-website dataset and examine their classification performance and visual outputs.
 
 ## Models
 
@@ -21,24 +21,25 @@ Compare selected machine-learning approaches on a prepared phishing-website data
 
 ## Dataset
 
-- **Source:** [Kaggle Phishing Website Dataset](https://www.kaggle.com/datasets/eswarchandt/phishing-website-detector)
-- **Samples:** 5,849 after the cleaning step described for Experiment 4
-- **Features:** 30 URL/website-related features
-- **Labels:** 0 = phishing, 1 = legitimate
-- **Input file expected by the script:** `phishing.csv`
-
-Use the matching cleaned dataset from the experiment sequence; different dataset versions or preprocessing may produce different results.
+The script currently loads `phishing.csv`, removes the optional `Index` column and duplicate rows, and expects a `class` column with `-1` for phishing and `1` for legitimate records. The code header describes the Kaggle phishing dataset as approximately 11,054 samples. Use the dataset version that matches this schema.
 
 ## Run
 
+Install the libraries used by the script:
+
 ```bash
 pip install pandas numpy matplotlib seaborn scikit-learn
-python Exp5_Phishing_ML_Comparison.py
 ```
 
-Place `phishing.csv` beside the script before execution.
+Place `phishing.csv` beside the script and run the actual repository file:
 
-## Results reported by the original experiment
+```bash
+python python_code_MLCS_Exp.5
+```
+
+The source file has no `.py` suffix; it contains Python code.
+
+## Results documented for the experiment
 
 | Model | Accuracy | F1 | ROC-AUC |
 |---|---:|---:|---:|
@@ -49,22 +50,18 @@ Place `phishing.csv` beside the script before execution.
 | Logistic Regression | 0.9128 | 0.9110 | 0.9741 |
 | K-Means | — | — | Silhouette: 0.1088 |
 
-These are the figures documented for this experiment. Reproduce the evaluation and inspect the split, class labels, and preprocessing before drawing conclusions or comparing with other work. K-Means is a clustering method, so supervised classification metrics are not directly interchangeable with its silhouette score.
+These figures are preserved from the original experiment documentation. Re-run the script and inspect the actual split and output before treating them as reproduced results. K-Means is a clustering method, so its silhouette score is not directly comparable to supervised classification metrics.
 
 ## Visual outputs
 
-The project documents seven generated visualisations: clustering/PCA and elbow analysis, cluster composition, accuracy/F1 comparison, ROC curves, confusion matrices, extended metric analysis, and Random Forest feature/learning curves. Check the generated files and script for the exact output names.
-
-## Additional analysis
-
-The original report includes a six-group phishing URL subtype analysis. Treat subgroup conclusions as specific to the dataset and grouping method used in this experiment.
+The script is designed to save seven visualisations: clustering/PCA and elbow analysis, cluster composition, accuracy/F1 comparison, ROC curves, confusion matrices, extended metric analysis, and Random Forest feature/learning curves.
 
 ## Limitations and responsible use
 
-- A benchmark dataset does not represent all current phishing campaigns.
-- High offline scores do not establish real-world detection performance.
-- Avoid treating model confidence as proof that a URL is safe or malicious.
-- Evaluate false positives and false negatives, and validate on temporally or externally separated data where possible.
+- Offline benchmark performance does not establish real-world detection performance.
+- Check for duplicate or overlapping records across train and test splits.
+- Evaluate false positives and false negatives, and validate on independently sourced data.
+- Treat predictions as risk signals, not definitive proof that a URL is malicious.
 
 ---
 
