@@ -1,4 +1,6 @@
-# MLCS Experiment 5 — Phishing URL Detection: Model Comparison
+# Phishing Detection Model Benchmark
+
+**MLCS Experiment 05** · Machine Learning for Cyber Security
 
 A comparative machine-learning experiment evaluating one unsupervised clustering approach and five supervised classifiers for phishing URL detection.
 
